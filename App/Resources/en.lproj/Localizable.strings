@@ -1,0 +1,178 @@
+/* Common */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.delete" = "Delete";
+"common.done" = "Done";
+"common.edit" = "Edit";
+"common.more" = "More";
+"error.title" = "Something went wrong";
+
+/* Trips list */
+"trips.title" = "Trips";
+"trips.new" = "New trip";
+"trips.people.count" = "%d people";
+"trips.expenses.count" = "%d expenses";
+"trips.settled" = "Settled";
+"trips.empty.title" = "No trips yet";
+"trips.empty.message" = "Create a trip, add your travel buddies and track who paid for what.";
+"trips.empty.action" = "Create a trip";
+"trips.delete.title" = "Delete “%@”?";
+"trips.delete.message" = "All expenses of this trip will be deleted. This cannot be undone.";
+
+/* Trip form */
+"tripForm.new.title" = "New Trip";
+"tripForm.edit.title" = "Edit Trip";
+"tripForm.section.trip" = "Trip";
+"tripForm.section.currency" = "Main currency";
+"tripForm.section.participants" = "Participants";
+"tripForm.name.placeholder" = "Trip name, e.g. Lisbon 2027";
+"tripForm.currency.footer" = "Balances are calculated in this currency. Expenses can still be added in any currency.";
+"tripForm.currency.locked" = "The main currency can't be changed after expenses were added.";
+"tripForm.participants.footer" = "People who already appear in expenses can be renamed but not removed.";
+"tripForm.participants.add" = "Add person";
+"tripForm.participants.you" = "Your name";
+"tripForm.participants.placeholder" = "Name";
+"tripForm.participants.inUse" = "In use";
+"tripForm.error.title" = "Check the trip";
+"tripForm.error.name" = "Please enter a trip name.";
+"tripForm.error.participants" = "Add at least one participant with a name.";
+"tripForm.error.duplicate" = "“%@” is listed twice. Names must be unique.";
+
+/* Currency */
+"currency.title" = "Currency";
+
+/* Trip detail */
+"detail.total" = "Total spent";
+"detail.perPerson" = "Per person";
+"detail.expenses" = "Expenses";
+"detail.balances" = "Balances & settle up";
+"detail.status.empty" = "No expenses yet";
+"detail.status.settled" = "Everyone is settled up";
+"detail.paidBy" = "%@ paid";
+"detail.split.everyone" = "split by everyone";
+"detail.split.for" = "for %@";
+"detail.menu.edit" = "Edit trip";
+"detail.menu.delete" = "Delete trip";
+"detail.empty" = "Add the first expense — a taxi, a dinner, the apartment…";
+"date.today" = "Today";
+"date.yesterday" = "Yesterday";
+
+/* Categories */
+"category.food" = "Food & drinks";
+"category.groceries" = "Groceries";
+"category.transport" = "Transport";
+"category.lodging" = "Lodging";
+"category.activities" = "Activities";
+"category.shopping" = "Shopping";
+"category.other" = "Other";
+
+/* Expense form */
+"detail.addExpense" = "Add expense";
+"expenseForm.new.title" = "New Expense";
+"expenseForm.edit.title" = "Edit Expense";
+"expenseForm.amount" = "Amount";
+"expenseForm.currency" = "Currency: %@";
+"expenseForm.rate" = "Exchange rate";
+"expenseForm.rate.refresh" = "Update exchange rate";
+"expenseForm.title.placeholder" = "What was it? e.g. Dinner";
+"expenseForm.category" = "Category";
+"expenseForm.paidBy" = "Paid by";
+"expenseForm.date" = "Date";
+"expenseForm.section.split" = "Split";
+"expenseForm.section.note" = "Note";
+"expenseForm.note.placeholder" = "Optional";
+"expenseForm.notIncluded" = "Not included";
+"expenseForm.delete" = "Delete expense";
+"expenseForm.delete.confirm" = "Delete this expense?";
+"expenseForm.status.choose" = "Enter an amount and choose who shares it.";
+"expenseForm.status.equal" = "%@ per person";
+"expenseForm.status.exactDone" = "Everything is assigned ✓";
+"expenseForm.status.exactLeft" = "%@ left to assign";
+"expenseForm.status.exactOver" = "%@ too much assigned";
+"expenseForm.status.percent" = "Total %@% of 100%";
+"expenseForm.status.shares" = "%@ shares in total";
+"expenseForm.error.title" = "Can't save yet";
+"expenseForm.error.amount" = "Enter an amount greater than zero.";
+"expenseForm.error.rate" = "Enter a valid exchange rate.";
+"expenseForm.error.noParticipants" = "Choose at least one person to split with.";
+"expenseForm.error.negative" = "Values can't be negative.";
+"expenseForm.error.exact" = "The amounts must add up to the total.";
+"expenseForm.error.percent" = "Percentages must add up to 100%.";
+"split.equal" = "Equally";
+"split.exact" = "Amounts";
+"split.percentage" = "Percent";
+"split.shares" = "Shares";
+
+/* Balances */
+"balances.title" = "Balances";
+"balances.section.balances" = "Who is up and who is down";
+"balances.section.transfers" = "Suggested payments";
+"balances.section.payments" = "Payments made";
+"balances.transfers.footer" = "The smallest number of payments that settles everyone. Swipe a payment to undo it.";
+"balances.detail" = "Paid %@ · Share %@";
+"balances.settled" = "Settled";
+"balances.allSettled" = "Everyone is settled up 🎉";
+"balances.transfer" = "%@ pays %@";
+"balances.markPaid" = "Mark paid";
+"balances.markPaid.a11y" = "Mark as paid: %@ pays %@ %@";
+"balances.pay.title" = "Record payment";
+"balances.pay.message" = "How much did %@ pay %@? You can record a partial amount.";
+"balances.pay.confirm" = "Record";
+"balances.undo" = "Undo";
+"balances.share" = "Share summary";
+"balances.share.total" = "Total spent: %@";
+"balances.share.header" = "To settle up:";
+"balances.share.footer" = "Sent from TripSplit";
+"balances.a11y.owed" = "is owed money";
+"balances.a11y.owes" = "owes money";
+
+/* Exchange rates */
+"rate.loading" = "Loading today's rate…";
+"rate.fresh" = "ECB reference rate · %@";
+"rate.stale" = "Offline · saved rate from %@";
+"rate.failed" = "Couldn't load the rate. Enter it manually.";
+
+/* Statistics */
+"stats.title" = "Statistics";
+"stats.perDay" = "Per day";
+"stats.days" = "Days";
+"stats.byCategory" = "By category";
+"stats.byDay" = "By day";
+"stats.byDay.hint" = "Tap a bar to see the day's total";
+"stats.byPerson" = "By person";
+"stats.byPerson.note" = "What each person consumed — their share, regardless of who paid.";
+"stats.empty.title" = "Nothing to show yet";
+"stats.empty.message" = "Statistics appear once the trip has expenses.";
+"detail.menu.stats" = "Statistics";
+"detail.menu.shareFile" = "Share trip file";
+"detail.menu.csv" = "Export to spreadsheet (CSV)";
+
+/* Import / export */
+"trips.import" = "Import trip file";
+"import.conflict.title" = "Trip already exists";
+"import.conflict.message" = "You already have “%@”. Replace it with the received version or keep both?";
+"import.replace" = "Replace";
+"import.keepBoth" = "Keep both";
+"import.copyName" = "%@ (copy)";
+"import.error.unreadable" = "This file isn't a valid TripSplit trip.";
+"import.error.version" = "This trip was created by a newer version of TripSplit. Please update the app.";
+"csv.date" = "Date";
+"csv.title" = "Title";
+"csv.category" = "Category";
+"csv.amount" = "Amount";
+"csv.currency" = "Currency";
+"csv.rate" = "Rate";
+"csv.paidBy" = "Paid by";
+"csv.shareOf" = "Share:";
+"csv.payment" = "Payment";
+
+/* Demo data (App Store screenshots) */
+"demo.trip.lisbon" = "Lisbon";
+"demo.trip.ski" = "Ski weekend";
+"demo.apartment" = "Apartment in Alfama";
+"demo.taxi" = "Airport taxi";
+"demo.dinner" = "Seafood dinner";
+"demo.nata" = "Pastéis de nata";
+"demo.surf" = "Surf lesson";
+"demo.groceries" = "Groceries";
+"demo.skipass" = "Ski pass";

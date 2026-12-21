@@ -1,0 +1,10 @@
+.DS_Store
+DerivedData/
+build/
+.build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+TripSplit.xcodeproj/
+Packages/SplitCore/.swiftpm/
+*.xcresult

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>detail.split.people</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>на %d человека</string>
+			<key>many</key>
+			<string>на %d человек</string>
+			<key>one</key>
+			<string>на %d человека</string>
+			<key>other</key>
+			<string>на %d человека</string>
+		</dict>
+	</dict>
+	<key>detail.status.open</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>Осталось %d перевода для расчёта</string>
+			<key>many</key>
+			<string>Осталось %d переводов для расчёта</string>
+			<key>one</key>
+			<string>Остался %d перевод для расчёта</string>
+			<key>other</key>
+			<string>Осталось %d перевода для расчёта</string>
+		</dict>
+	</dict>
+	<key>trips.expenses.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>%d расхода</string>
+			<key>many</key>
+			<string>%d расходов</string>
+			<key>one</key>
+			<string>%d расход</string>
+			<key>other</key>
+			<string>%d расхода</string>
+			<key>zero</key>
+			<string>нет расходов</string>
+		</dict>
+	</dict>
+	<key>trips.people.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>few</key>
+			<string>%d участника</string>
+			<key>many</key>
+			<string>%d участников</string>
+			<key>one</key>
+			<string>%d участник</string>
+			<key>other</key>
+			<string>%d участника</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

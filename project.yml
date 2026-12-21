@@ -1,0 +1,106 @@
+name: TripSplit
+options:
+  bundleIdPrefix: com.tripsplit
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+packages:
+  SplitCore:
+    path: Packages/SplitCore
+targets:
+  TripSplit:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: SplitCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tripsplit.app
+        PRODUCT_NAME: TripSplit
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: App/Info.plist
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TripSplit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ru]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        LSSupportsOpeningDocumentsInPlace: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.tripsplit.trip
+            UTTypeDescription: TripSplit Trip
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [tripsplit]
+              public.mime-type: [application/vnd.tripsplit+json]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: TripSplit Trip
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.tripsplit.trip]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    postCompileScripts:
+      - name: SwiftLint
+        script: |
+          export PATH="/opt/homebrew/bin:$PATH"
+          if which swiftlint >/dev/null; then swiftlint --config "${SRCROOT}/.swiftlint.yml"; else echo "warning: SwiftLint not installed"; fi
+        basedOnDependencyAnalysis: false
+  TripSplitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/TripSplitTests]
+    dependencies:
+      - target: TripSplit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/TripSplit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TripSplit
+  TripSplitUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/TripSplitUITests]
+    dependencies:
+      - target: TripSplit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TripSplit
+schemes:
+  TripSplit:
+    build:
+      targets:
+        TripSplit: all
+    test:
+      gatherCoverageData: true
+      coverageTargets: [TripSplit]
+      targets:
+        - TripSplitTests
+        - TripSplitUITests

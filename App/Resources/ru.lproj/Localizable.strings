@@ -1,0 +1,178 @@
+/* Common */
+"common.ok" = "ОК";
+"common.cancel" = "Отмена";
+"common.delete" = "Удалить";
+"common.done" = "Готово";
+"common.edit" = "Изменить";
+"common.more" = "Ещё";
+"error.title" = "Что-то пошло не так";
+
+/* Trips list */
+"trips.title" = "Поездки";
+"trips.new" = "Новая поездка";
+"trips.people.count" = "Участников: %d";
+"trips.expenses.count" = "расходов: %d";
+"trips.settled" = "Рассчитались";
+"trips.empty.title" = "Пока нет поездок";
+"trips.empty.message" = "Создайте поездку, добавьте друзей и отмечайте, кто за что платил.";
+"trips.empty.action" = "Создать поездку";
+"trips.delete.title" = "Удалить «%@»?";
+"trips.delete.message" = "Все расходы поездки будут удалены. Это действие нельзя отменить.";
+
+/* Trip form */
+"tripForm.new.title" = "Новая поездка";
+"tripForm.edit.title" = "Редактирование";
+"tripForm.section.trip" = "Поездка";
+"tripForm.section.currency" = "Основная валюта";
+"tripForm.section.participants" = "Участники";
+"tripForm.name.placeholder" = "Название, например Лиссабон 2027";
+"tripForm.currency.footer" = "Балансы считаются в этой валюте. Расходы можно добавлять в любой валюте.";
+"tripForm.currency.locked" = "Основную валюту нельзя изменить после добавления расходов.";
+"tripForm.participants.footer" = "Участников, у которых есть расходы, можно переименовать, но нельзя удалить.";
+"tripForm.participants.add" = "Добавить участника";
+"tripForm.participants.you" = "Ваше имя";
+"tripForm.participants.placeholder" = "Имя";
+"tripForm.participants.inUse" = "Используется";
+"tripForm.error.title" = "Проверьте данные";
+"tripForm.error.name" = "Введите название поездки.";
+"tripForm.error.participants" = "Добавьте хотя бы одного участника с именем.";
+"tripForm.error.duplicate" = "«%@» указан дважды. Имена должны быть уникальными.";
+
+/* Currency */
+"currency.title" = "Валюта";
+
+/* Trip detail */
+"detail.total" = "Всего потрачено";
+"detail.perPerson" = "На человека";
+"detail.expenses" = "Расходы";
+"detail.balances" = "Балансы и расчёт";
+"detail.status.empty" = "Расходов пока нет";
+"detail.status.settled" = "Все в расчёте";
+"detail.paidBy" = "Платил(а) %@";
+"detail.split.everyone" = "на всех";
+"detail.split.for" = "за %@";
+"detail.menu.edit" = "Изменить поездку";
+"detail.menu.delete" = "Удалить поездку";
+"detail.empty" = "Добавьте первый расход — такси, ужин, жильё…";
+"date.today" = "Сегодня";
+"date.yesterday" = "Вчера";
+
+/* Categories */
+"category.food" = "Еда и напитки";
+"category.groceries" = "Продукты";
+"category.transport" = "Транспорт";
+"category.lodging" = "Жильё";
+"category.activities" = "Развлечения";
+"category.shopping" = "Покупки";
+"category.other" = "Другое";
+
+/* Expense form */
+"detail.addExpense" = "Добавить расход";
+"expenseForm.new.title" = "Новый расход";
+"expenseForm.edit.title" = "Изменить расход";
+"expenseForm.amount" = "Сумма";
+"expenseForm.currency" = "Валюта: %@";
+"expenseForm.rate" = "Курс обмена";
+"expenseForm.rate.refresh" = "Обновить курс";
+"expenseForm.title.placeholder" = "За что? Например, ужин";
+"expenseForm.category" = "Категория";
+"expenseForm.paidBy" = "Кто платил";
+"expenseForm.date" = "Дата";
+"expenseForm.section.split" = "Как делим";
+"expenseForm.section.note" = "Заметка";
+"expenseForm.note.placeholder" = "Необязательно";
+"expenseForm.notIncluded" = "Не участвует";
+"expenseForm.delete" = "Удалить расход";
+"expenseForm.delete.confirm" = "Удалить этот расход?";
+"expenseForm.status.choose" = "Введите сумму и выберите участников.";
+"expenseForm.status.equal" = "%@ на человека";
+"expenseForm.status.exactDone" = "Вся сумма распределена ✓";
+"expenseForm.status.exactLeft" = "Осталось распределить %@";
+"expenseForm.status.exactOver" = "Распределено на %@ больше";
+"expenseForm.status.percent" = "Всего %@% из 100%";
+"expenseForm.status.shares" = "Всего долей: %@";
+"expenseForm.error.title" = "Пока нельзя сохранить";
+"expenseForm.error.amount" = "Введите сумму больше нуля.";
+"expenseForm.error.rate" = "Введите корректный курс.";
+"expenseForm.error.noParticipants" = "Выберите хотя бы одного участника.";
+"expenseForm.error.negative" = "Значения не могут быть отрицательными.";
+"expenseForm.error.exact" = "Суммы должны совпадать с итогом.";
+"expenseForm.error.percent" = "Проценты должны в сумме давать 100%.";
+"split.equal" = "Поровну";
+"split.exact" = "Суммы";
+"split.percentage" = "Проценты";
+"split.shares" = "Доли";
+
+/* Balances */
+"balances.title" = "Балансы";
+"balances.section.balances" = "Кто в плюсе, кто в минусе";
+"balances.section.transfers" = "Кому сколько перевести";
+"balances.section.payments" = "Выполненные переводы";
+"balances.transfers.footer" = "Минимальное число переводов, чтобы все рассчитались. Смахните перевод, чтобы отменить его.";
+"balances.detail" = "Заплатил(а) %@ · Доля %@";
+"balances.settled" = "В расчёте";
+"balances.allSettled" = "Все в расчёте 🎉";
+"balances.transfer" = "%@ → %@";
+"balances.markPaid" = "Оплачено";
+"balances.markPaid.a11y" = "Отметить оплату: %@ платит %@ %@";
+"balances.pay.title" = "Записать перевод";
+"balances.pay.message" = "Сколько %@ перевёл(а) %@? Можно указать часть суммы.";
+"balances.pay.confirm" = "Записать";
+"balances.undo" = "Отменить";
+"balances.share" = "Поделиться итогами";
+"balances.share.total" = "Всего потрачено: %@";
+"balances.share.header" = "Чтобы рассчитаться:";
+"balances.share.footer" = "Отправлено из TripSplit";
+"balances.a11y.owed" = "должны ему/ей";
+"balances.a11y.owes" = "должен/должна";
+
+/* Exchange rates */
+"rate.loading" = "Загружаем курс…";
+"rate.fresh" = "Курс ЕЦБ · %@";
+"rate.stale" = "Нет сети · сохранённый курс от %@";
+"rate.failed" = "Не удалось загрузить курс. Введите его вручную.";
+
+/* Statistics */
+"stats.title" = "Статистика";
+"stats.perDay" = "В день";
+"stats.days" = "Дней";
+"stats.byCategory" = "По категориям";
+"stats.byDay" = "По дням";
+"stats.byDay.hint" = "Нажмите на столбец, чтобы увидеть сумму за день";
+"stats.byPerson" = "По участникам";
+"stats.byPerson.note" = "Сколько потратил каждый — его доля, независимо от того, кто платил.";
+"stats.empty.title" = "Пока нечего показать";
+"stats.empty.message" = "Статистика появится, когда в поездке будут расходы.";
+"detail.menu.stats" = "Статистика";
+"detail.menu.shareFile" = "Поделиться файлом поездки";
+"detail.menu.csv" = "Экспорт в таблицу (CSV)";
+
+/* Import / export */
+"trips.import" = "Импортировать поездку";
+"import.conflict.title" = "Поездка уже есть";
+"import.conflict.message" = "У вас уже есть «%@». Заменить её полученной версией или сохранить обе?";
+"import.replace" = "Заменить";
+"import.keepBoth" = "Сохранить обе";
+"import.copyName" = "%@ (копия)";
+"import.error.unreadable" = "Этот файл не является поездкой TripSplit.";
+"import.error.version" = "Поездка создана в более новой версии TripSplit. Обновите приложение.";
+"csv.date" = "Дата";
+"csv.title" = "Название";
+"csv.category" = "Категория";
+"csv.amount" = "Сумма";
+"csv.currency" = "Валюта";
+"csv.rate" = "Курс";
+"csv.paidBy" = "Кто платил";
+"csv.shareOf" = "Доля:";
+"csv.payment" = "Перевод";
+
+/* Demo data (App Store screenshots) */
+"demo.trip.lisbon" = "Лиссабон";
+"demo.trip.ski" = "Горнолыжные выходные";
+"demo.apartment" = "Квартира в Алфаме";
+"demo.taxi" = "Такси из аэропорта";
+"demo.dinner" = "Ужин с морепродуктами";
+"demo.nata" = "Паштел-де-ната";
+"demo.surf" = "Урок сёрфинга";
+"demo.groceries" = "Продукты";
+"demo.skipass" = "Ски-пасс";

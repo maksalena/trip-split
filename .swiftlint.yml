@@ -1,0 +1,30 @@
+included:
+  - App/Sources
+  - Packages/SplitCore/Sources
+excluded:
+  - .build
+  - DerivedData
+disabled_rules:
+  - trailing_comma
+  - todo
+opt_in_rules:
+  - empty_count
+  - first_where
+  - closure_spacing
+  - redundant_nil_coalescing
+  - sorted_first_last
+line_length:
+  warning: 140
+  error: 200
+type_body_length:
+  warning: 350
+file_length:
+  warning: 500
+function_body_length:
+  warning: 60
+identifier_name:
+  excluded: [id, x, y, i, to, on]
+nesting:
+  type_level: 2
+analyzer_rules:
+  - unused_import
