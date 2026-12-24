@@ -26,8 +26,7 @@ final class TripCell: UICollectionViewListCell {
         subtitleLabel.numberOfLines = 0
         totalLabel.font = Theme.Font.monospacedDigits(.headline)
         totalLabel.adjustsFontForContentSizeCategory = true
-        totalLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
-        totalLabel.setContentHuggingPriority(.required, for: .horizontal)
+        totalLabel.configureAsTrailingAmount()
         settledBadge.font = Theme.Font.rounded(.caption1, weight: .semibold)
         settledBadge.textColor = Theme.Color.positive
         settledBadge.text = L10n.tr("trips.settled")
@@ -41,7 +40,8 @@ final class TripCell: UICollectionViewListCell {
         trailingStack.alignment = .trailing
         trailingStack.spacing = 2
 
-        let content = AdaptiveStackView(arrangedSubviews: [textStack, trailingStack], spacing: Theme.Spacing.small)
+        let content = AdaptiveStackView(arrangedSubviews: [textStack, trailingStack], spacing: Theme.Spacing.small,
+                                        trailingMaxWidthFraction: 0.5)
         let row = UIStackView(arrangedSubviews: [tile, content])
         row.spacing = Theme.Spacing.medium - 4
         row.alignment = .center

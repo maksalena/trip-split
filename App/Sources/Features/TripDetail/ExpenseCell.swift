@@ -28,10 +28,7 @@ final class ExpenseCell: UICollectionViewListCell {
         originalLabel.font = .preferredFont(forTextStyle: .caption1)
         originalLabel.textColor = Theme.Color.secondaryText
         originalLabel.adjustsFontForContentSizeCategory = true
-        [amountLabel, originalLabel].forEach {
-            $0.setContentCompressionResistancePriority(.required, for: .horizontal)
-            $0.setContentHuggingPriority(.required, for: .horizontal)
-        }
+        [amountLabel, originalLabel].forEach { $0.configureAsTrailingAmount() }
 
         let textStack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         textStack.axis = .vertical
@@ -41,7 +38,8 @@ final class ExpenseCell: UICollectionViewListCell {
         amountStack.alignment = .trailing
         amountStack.spacing = 2
 
-        let content = AdaptiveStackView(arrangedSubviews: [textStack, amountStack], spacing: Theme.Spacing.small)
+        let content = AdaptiveStackView(arrangedSubviews: [textStack, amountStack], spacing: Theme.Spacing.small,
+                                        trailingMaxWidthFraction: 0.5)
         let row = UIStackView(arrangedSubviews: [iconTile, content])
         row.spacing = 12
         row.alignment = .center

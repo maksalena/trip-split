@@ -82,7 +82,9 @@ Handy launch arguments: `-demoData` (sample trips) and `-route detail|balances|e
 
 ## App Store
 
-- `scripts/appstore_screenshots.sh` renders 6.9" screenshots for every language into `fastlane/screenshots/`.
+- `scripts/appstore_screenshots.sh` renders 6.9" screenshots for every language into `fastlane/screenshots/<locale>/` (fastlane `deliver` layout) and refreshes the README previews.
+- `fastlane/metadata/<locale>/`: App Store listing texts (name, subtitle, description, keywords, promo text, release notes, URLs) in English and Russian.
+- `scripts/generate_icon.swift` renders the 1024 px icon as an opaque PNG (App Store rejects icons with alpha).
 - `App/Resources/PrivacyInfo.xcprivacy`: privacy manifest (no tracking, no collected data).
 - [PRIVACY.md](PRIVACY.md): privacy policy for the App Store listing. "Data Not Collected" applies.
 - Before submitting: set your `DEVELOPMENT_TEAM` and bundle id in `project.yml`.

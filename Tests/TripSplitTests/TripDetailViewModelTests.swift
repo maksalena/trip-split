@@ -47,9 +47,11 @@ struct TripDetailViewModelTests {
     @Test func summaryReflectsBalances() {
         var trip = Trip(name: "T", baseCurrency: .euro, participants: [anna, ben])
         #expect(TripDetailViewModel.makeSummary(trip).isSettled == false, "empty trip is not shown as settled")
+        #expect(!TripDetailViewModel.makeSummary(trip).hasExpenses, "no balances button for an empty trip")
         trip.expenses = [Expense(title: "Taxi", amount: 30, currency: .euro, payerID: anna.id, split: .equal([anna.id, ben.id]))]
         let open = TripDetailViewModel.makeSummary(trip)
         #expect(!open.isSettled)
+        #expect(open.hasExpenses, "balances button appears right after the first expense")
         #expect(open.perPerson.contains("15"))
         trip.settlements = [Settlement(fromID: ben.id, toID: anna.id, amount: 15)]
         #expect(TripDetailViewModel.makeSummary(trip).isSettled)

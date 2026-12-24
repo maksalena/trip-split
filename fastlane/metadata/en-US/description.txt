@@ -1,0 +1,28 @@
+TripSplit keeps track of who paid for what on a trip and tells everyone exactly how to settle up — with the fewest possible payments.
+
+SPLIT ANY WAY YOU LIKE
+• Equally, by exact amounts, by percentages or by shares
+• Live per-person preview, so the numbers always add up to the cent
+
+ANY CURRENCY
+• Pay in euros, dollars, francs or anything else
+• Up-to-date reference exchange rates, cached for offline use
+• Enter your own rate whenever you like
+
+SETTLE UP IN A FEW TAPS
+• See who is owed and who owes at a glance
+• The minimum set of transfers that settles the whole group
+• Record full or partial payments and share a summary to your group chat
+
+SEE WHERE THE MONEY WENT
+• Spending by category, by day and by person
+
+SHARE WITH FRIENDS
+• Send a whole trip as a file via AirDrop, Messages or Files
+• Export to a spreadsheet for Numbers or Excel
+
+PRIVATE BY DESIGN
+• No accounts, no ads, no tracking
+• Your trips stay on your device
+
+Built natively for iPhone, with Dark Mode, Dynamic Type and VoiceOver support.

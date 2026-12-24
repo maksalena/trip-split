@@ -109,7 +109,7 @@ final class TripDetailViewController: UIViewController {
         collectionView.pinEdges(to: view)
 
         let summaryRegistration = UICollectionView.CellRegistration<TripSummaryCell, TripSummary> { [weak self] cell, _, summary in
-            cell.configure(with: summary, hasExpenses: !(self?.viewModel.trip?.expenses.isEmpty ?? true))
+            cell.configure(with: summary)
             cell.balancesButton.addAction(UIAction(identifier: .init("showBalances")) { [weak self] _ in
                 guard let self else { return }
                 router?.showBalances(tripID: viewModel.tripID)

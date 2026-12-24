@@ -1,6 +1,7 @@
 #!/bin/sh
 # Generates App Store screenshots (6.9" iPhone, 1320x2868) for every language using demo data.
-# Usage: scripts/appstore_screenshots.sh   -> fastlane/screenshots/<lang>/NN-name.png
+# Usage: scripts/appstore_screenshots.sh   -> fastlane/screenshots/<locale>/NN-name.png (fastlane deliver layout)
+# Also refreshes the small README previews in docs/screenshots from the English set.
 set -e
 cd "$(dirname "$0")/.."
 DEVICE_NAME=${DEVICE_NAME:-"iPhone 17 Pro Max"}
@@ -18,7 +19,8 @@ xcrun simctl install "$UDID" build/DD/Build/Products/Debug-iphonesimulator/TripS
 
 for LANG in en ru; do
   LOCALE=$([ "$LANG" = ru ] && echo ru_RU || echo en_US)
-  mkdir -p "$OUT/$LANG"
+  DIR=$([ "$LANG" = ru ] && echo ru || echo en-US)
+  mkdir -p "$OUT/$DIR"
   i=1
   for ROUTE in list detail balances editExpense stats; do
     xcrun simctl terminate "$UDID" com.tripsplit.app 2>/dev/null || true
@@ -28,9 +30,14 @@ for LANG in en ru; do
       xcrun simctl launch "$UDID" com.tripsplit.app -demoData -route "$ROUTE" -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" >/dev/null
     fi
     sleep 4
-    xcrun simctl io "$UDID" screenshot "$OUT/$LANG/0$i-$ROUTE.png" >/dev/null 2>&1
-    echo "  $LANG/0$i-$ROUTE.png"
+    xcrun simctl io "$UDID" screenshot "$OUT/$DIR/0$i-$ROUTE.png" >/dev/null 2>&1
+    echo "  $DIR/0$i-$ROUTE.png"
     i=$((i + 1))
   done
 done
 xcrun simctl status_bar "$UDID" clear
+
+mkdir -p docs/screenshots
+for FILE in "$OUT"/en-US/*.png; do
+  sips -Z 1280 "$FILE" --out "docs/screenshots/$(basename "$FILE")" >/dev/null
+done

@@ -38,5 +38,12 @@ for side in [-1.0, 1.0] {
     ctx.restoreGState()
 }
 NSGraphicsContext.restoreGraphicsState()
-try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: output))
+// App Store rejects icons with an alpha channel: flatten into an opaque RGB bitmap before saving.
+let opaque = CGContext(data: nil, width: Int(size), height: Int(size), bitsPerComponent: 8, bytesPerRow: 0,
+                       space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                       bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+opaque.draw(rep.cgImage!, in: CGRect(x: 0, y: 0, width: size, height: size))
+let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: output) as CFURL, "public.png" as CFString, 1, nil)!
+CGImageDestinationAddImage(destination, opaque.makeImage()!, nil)
+CGImageDestinationFinalize(destination)
 print("Icon written to \(output)")

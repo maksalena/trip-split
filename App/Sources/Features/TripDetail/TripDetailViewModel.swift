@@ -8,6 +8,7 @@ struct TripSummary: Hashable {
     let expenseCount: String
     let status: String
     let isSettled: Bool
+    let hasExpenses: Bool
 }
 
 struct ExpenseRow: Hashable {
@@ -74,7 +75,8 @@ final class TripDetailViewModel {
             perPerson: MoneyFormatter.string(perPerson, trip.baseCurrency),
             expenseCount: "\(trip.expenses.count)",
             status: status,
-            isSettled: settled && !trip.expenses.isEmpty
+            isSettled: settled && !trip.expenses.isEmpty,
+            hasExpenses: !trip.expenses.isEmpty
         )
     }
 

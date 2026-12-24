@@ -54,7 +54,7 @@ final class TripSummaryCell: UICollectionViewListCell {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    func configure(with summary: TripSummary, hasExpenses: Bool) {
+    func configure(with summary: TripSummary) {
         totalLabel.text = summary.total
         perPersonStat.value = summary.perPerson
         countStat.value = summary.expenseCount
@@ -63,7 +63,7 @@ final class TripSummaryCell: UICollectionViewListCell {
         let color = summary.isSettled ? Theme.Color.positive : Theme.Color.secondaryText
         statusIcon.tintColor = color
         statusLabel.textColor = color
-        balancesButton.isHidden = !hasExpenses
+        balancesButton.isHidden = !summary.hasExpenses
     }
 }
 

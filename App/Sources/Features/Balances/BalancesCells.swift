@@ -17,13 +17,13 @@ final class BalanceCell: UICollectionViewListCell {
         detailLabel.numberOfLines = 0
         netLabel.font = Theme.Font.monospacedDigits(.body)
         netLabel.adjustsFontForContentSizeCategory = true
-        netLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
-        netLabel.setContentHuggingPriority(.required, for: .horizontal)
+        netLabel.configureAsTrailingAmount()
         let text = UIStackView(arrangedSubviews: [nameLabel, detailLabel])
         text.axis = .vertical
         text.spacing = 2
         nameLabel.numberOfLines = 0
-        let content = AdaptiveStackView(arrangedSubviews: [text, netLabel], spacing: Theme.Spacing.small)
+        let content = AdaptiveStackView(arrangedSubviews: [text, netLabel], spacing: Theme.Spacing.small,
+                                        trailingMaxWidthFraction: 0.5)
         let row = UIStackView(arrangedSubviews: [avatar, content])
         row.spacing = 12
         row.alignment = .center
