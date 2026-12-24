@@ -1,9 +1,9 @@
-# TripSplit ✈️
+# TripSplit
 
-**Split trip expenses with friends — offline, in any currency, with the fewest possible payments.**
+An iPhone app for splitting expenses on a trip with friends. You log who paid for what, in whatever
+currency, and at the end it tells everyone who to pay and how much, using as few transfers as possible.
 
-A native iOS app written in **Swift 6 + UIKit, 100% programmatic UI (no storyboards)**, built around a
-pure-Swift domain package that is fully unit-tested.
+It works offline, has no accounts, and keeps everything on the phone.
 
 <p align="center">
   <img src="docs/screenshots/01-list.png" width="18%" />
@@ -13,84 +13,88 @@ pure-Swift domain package that is fully unit-tested.
   <img src="docs/screenshots/05-stats.png" width="18%" />
 </p>
 
-## Features
+## What it does
 
-- **Trips & participants:** emoji, base currency, add/rename people (people used in expenses can't be deleted by accident).
-- **Four ways to split:** equally, exact amounts, percentages and shares, with a live per-person preview and validation.
-- **Multi-currency:** live ECB reference rates (free [Frankfurter](https://frankfurter.dev) API), on-disk cache, offline fallback to the last saved rate, manual override.
-- **Settle up:** per-person balances and the *minimum* set of payments that settles everyone. Record full or partial payments, swipe to undo, share a text summary to a group chat.
-- **Statistics:** spending by category, by day (tap a bar) and by person.
-- **Share & export:** send a whole trip as a `.tripsplit` file (AirDrop/Messages/Files, opens straight into the app, with conflict handling), or export a CSV for Numbers/Excel.
-- **Private by design:** no accounts, no server, no analytics. Data stays on the device with iOS Data Protection.
-- **Polished:** Dynamic Type up to the largest accessibility sizes (layouts adapt), VoiceOver labels, dark mode, haptics, English and Russian (with proper plural rules).
+- Trips with an emoji, a base currency and a list of people. You can't delete someone who's already part of an expense.
+- Four ways to split an expense: equally, by exact amounts, by percent or by shares. The form shows each person's part as you type and won't save if the numbers don't add up.
+- Expenses in any currency. Rates come from the free [Frankfurter](https://frankfurter.dev) API (ECB data) and are cached, so it still works offline with the last known rate. You can also type the rate yourself.
+- Balances for each person and a short list of transfers that settles the group. You can record full or partial payments, swipe to undo one, and share a text summary to a group chat.
+- Simple stats: spending by category, by day and by person.
+- Send a whole trip to a friend as a `.tripsplit` file (AirDrop, Messages, Files). It opens straight in the app, and if they already have that trip, they can replace it or keep both. There's also CSV export for Numbers or Excel.
+- English and Russian, dark mode, VoiceOver, and Dynamic Type all the way to the largest accessibility sizes.
 
-## Architecture
+## How it's built
+
+Swift 6 and UIKit, with all UI in code. The app uses MVVM with a coordinator for navigation.
+
+All the logic that doesn't need UIKit (models, split and balance math, exchange rates, storage, CSV) lives in a
+separate Swift package, `Packages/SplitCore`. Its tests run with `swift test` on a Mac in under a second, without a simulator.
 
 ```
-TripSplit
-├── Packages/SplitCore        Pure Swift, no UIKit — runs `swift test` on macOS in <1 s
-│   ├── Models                Trip, Participant, Expense, Split, Settlement, Currency
-│   ├── Algorithms            SplitCalculator, BalanceCalculator, DebtSimplifier, TripStatistics
-│   ├── Rates                 FrankfurterClient, ExchangeRateService (actor: cache, TTL, request coalescing)
-│   ├── Persistence           TripRepository protocol, FileTripRepository (actor), versioned TripDocument
-│   └── Export                CSVExporter (RFC 4180, formula-injection safe)
-└── App                       UIKit, MVVM + Coordinator
-    ├── App                   AppDelegate, SceneDelegate, AppCoordinator, DependencyContainer
-    ├── Services              TripStore (@MainActor, Combine), TripFileService, DemoData
-    ├── DesignSystem          Theme, reusable cells/views (AvatarView, CardView, AdaptiveStackView…)
-    └── Features              Trips · TripForm · TripDetail · ExpenseForm · Balances · Statistics · CurrencyPicker
+Packages/SplitCore
+  Models        Trip, Participant, Expense, Split, Settlement, Currency
+  Algorithms    SplitCalculator, BalanceCalculator, DebtSimplifier, TripStatistics
+  Rates         FrankfurterClient, ExchangeRateService
+  Persistence   TripRepository, FileTripRepository, TripDocument
+  Export        CSVExporter
+App
+  App           AppDelegate, SceneDelegate, AppCoordinator, DependencyContainer
+  Services      TripStore, TripFileService, DemoData
+  DesignSystem  Theme and shared views (AvatarView, CardView, AdaptiveStackView...)
+  Features      Trips, TripForm, TripDetail, ExpenseForm, Balances, Statistics, CurrencyPicker
 ```
 
-**Key decisions**
+Some decisions I made along the way:
 
-| Decision | Why |
-|---|---|
-| Money is `Decimal`, never `Double` | Floating-point can't represent cents exactly |
-| Largest-remainder rounding | €100 / 3 = 33.34 + 33.33 + 33.33: shares always sum to the total, no cent lost or created |
-| Greedy debt simplification | At most *n − 1* payments; deterministic for equal amounts |
-| Domain in a separate SPM package | Business rules are testable without a simulator and reusable (e.g. a future widget) |
-| `TripRepository` protocol | Swap in CloudKit sync without touching UI code |
-| `TripStore` serial write chain | UI updates instantly; disk writes can never land out of order |
-| Coordinator owns navigation | View controllers don't know about each other; easy deep links (`-route`) |
-| Swift 6 strict concurrency | Actors for I/O and caches, `@MainActor` UI, zero data-race warnings |
+- Money is `Decimal`, never `Double`, because floating point can't store cents exactly.
+- When an amount doesn't divide evenly, the leftover cents go to the people with the largest remainders. So €100 split three ways is 33.34 + 33.33 + 33.33, and the parts always add up to the total.
+- Debts are settled greedily, biggest debtor pays biggest creditor. That takes at most n − 1 transfers, and the result is the same every time.
+- `ExchangeRateService` and `FileTripRepository` are actors. The service caches rates with a time limit and merges duplicate requests for the same pair.
+- `TripStore` updates the UI right away and writes to disk one change at a time, so saves can't land out of order.
+- Storage sits behind a `TripRepository` protocol, so sync (for example CloudKit) could be added later without touching the screens.
+- The project builds with Swift 6 strict concurrency checking and has no data race warnings.
 
-## Testing
+## Tests
 
-| Suite | What it covers |
-|---|---|
-| **SplitCore** (Swift Testing) | Money parsing/rounding, every split method, **property-based tests** (800 random trips: splits always sum exactly, balances sum to zero, suggested payments always settle the trip), persistence & lossless date round-trips, rate caching/TTL/offline/coalescing, HTTP client via `URLProtocol` stub, CSV |
-| **App unit tests** (Swift Testing) | View models (trip form, expense form, balances, detail, statistics), TripStore ordering & publishing, import conflicts, translation completeness |
-| **UI tests** (XCUITest) | Create trip, validation, add/edit/delete expense, exact split, currency switch and rate loading, settle up everyone, statistics, sharing, **persistence across relaunch** |
+- SplitCore (Swift Testing): money parsing and rounding, every split method, persistence and rate caching, with the HTTP client tested against a stubbed `URLProtocol`. There are also randomized tests on 500 random splits and 300 random trips. They check that splits always add up exactly, balances sum to zero, and the suggested transfers really settle the trip.
+- App unit tests (Swift Testing): the view models, `TripStore`, import conflicts, cell layout with very long text, and a check that every English string has a Russian translation.
+- UI tests (XCUITest): the main flows, from creating a trip to settling up, plus currency switching, sharing, and data surviving an app relaunch.
+
+UI tests use in-memory storage and fixed exchange rates, so they don't depend on the network.
 
 ```sh
 brew install xcodegen swiftlint
-scripts/test.sh                              # core + app + UI tests
-LIVE_RATES=1 swift test --package-path Packages/SplitCore --filter LiveRates   # optional real-API check
+scripts/test.sh          # SplitCore, app unit tests and UI tests
+LIVE_RATES=1 swift test --package-path Packages/SplitCore --filter LiveRates   # optional, hits the real API
 ```
 
-UI tests run on in-memory storage with a fixed-rate provider (`-uiTesting`/`-demoData`), so they are deterministic and never touch the network.
+## Running it
 
-## Getting started
+The Xcode project is generated from `project.yml` with XcodeGen and isn't committed.
 
 ```sh
-xcodegen generate        # project.yml is the source of truth; the .xcodeproj isn't committed
+xcodegen generate
 open TripSplit.xcodeproj
 ```
 
-Requirements: Xcode 26, iOS 17+.
-Handy launch arguments: `-demoData` (sample trips) and `-route detail|balances|editExpense|stats|addExpense`.
+You need Xcode 26. The app runs on iOS 17 and later.
 
-## App Store
+To run on a device, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and put your Team ID
+in it. The bundle id is set in `project.yml`.
 
-- `scripts/appstore_screenshots.sh` renders 6.9" screenshots for every language into `fastlane/screenshots/<locale>/` (fastlane `deliver` layout) and refreshes the README previews.
-- `fastlane/metadata/<locale>/`: App Store listing texts (name, subtitle, description, keywords, promo text, release notes, URLs) in English and Russian.
-- `scripts/generate_icon.swift` renders the 1024 px icon as an opaque PNG (App Store rejects icons with alpha).
-- `App/Resources/PrivacyInfo.xcprivacy`: privacy manifest (no tracking, no collected data).
-- [PRIVACY.md](PRIVACY.md): privacy policy for the App Store listing. "Data Not Collected" applies.
-- Signing: `cp Config/Local.xcconfig.example Config/Local.xcconfig` and put your Team ID there (the file is git-ignored). Set your bundle id in `project.yml`.
+Two launch arguments are handy during development: `-demoData` loads sample trips, and
+`-route detail|balances|editExpense|stats|addExpense` opens a screen straight away.
 
-## Roadmap
+## App Store files
 
-- Real-time sync between friends via CloudKit shared databases (`CKShare`) behind the existing `TripRepository`.
-- Receipt scanning (VisionKit and on-device text recognition).
-- Home-screen widget showing "you owe / you are owed".
+- `scripts/appstore_screenshots.sh` takes screenshots in English and Russian on the 6.9" and 6.3" iPhone simulators and saves them to `fastlane/screenshots/`.
+- `fastlane/metadata/` has the store listing text in both languages.
+- `scripts/generate_promo_art.swift` makes the wide promo images in `fastlane/promo/` from the screenshots.
+- `scripts/generate_icon.swift` draws the app icon.
+- The privacy manifest is in `App/Resources/PrivacyInfo.xcprivacy`, and the policy is in [PRIVACY.md](PRIVACY.md). The app doesn't collect any data.
+
+## Ideas for later
+
+- Sharing a trip live between friends with CloudKit.
+- Scanning receipts with the camera.
+- A home screen widget that shows what you owe or are owed.
