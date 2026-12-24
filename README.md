@@ -87,7 +87,7 @@ Handy launch arguments: `-demoData` (sample trips) and `-route detail|balances|e
 - `scripts/generate_icon.swift` renders the 1024 px icon as an opaque PNG (App Store rejects icons with alpha).
 - `App/Resources/PrivacyInfo.xcprivacy`: privacy manifest (no tracking, no collected data).
 - [PRIVACY.md](PRIVACY.md): privacy policy for the App Store listing. "Data Not Collected" applies.
-- Before submitting: set your `DEVELOPMENT_TEAM` and bundle id in `project.yml`.
+- Signing: `cp Config/Local.xcconfig.example Config/Local.xcconfig` and put your Team ID there (the file is git-ignored). Set your bundle id in `project.yml`.
 
 ## Roadmap
 

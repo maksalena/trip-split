@@ -1,0 +1,8 @@
+// Signing settings shared by all configurations.
+// Your Apple Developer Team ID is personal, so it lives in Config/Local.xcconfig (git-ignored):
+//   cp Config/Local.xcconfig.example Config/Local.xcconfig   and put your Team ID there.
+// Without that file the project still builds for the simulator; device builds ask for a team.
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Automatic
+
+#include? "Local.xcconfig"

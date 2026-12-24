@@ -5,14 +5,22 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   developmentLanguage: en
+  # Marks the project as checked against Xcode 26, so Xcode doesn't offer "Update to recommended settings".
+  xcodeVersion: "26.0"
+# Team ID comes from Config/Local.xcconfig (git-ignored) via Config/Signing.xcconfig.
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    DEVELOPMENT_TEAM: ""
-    CODE_SIGN_STYLE: Automatic
+    # Xcode 26 recommended settings
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
 packages:
   SplitCore:
     path: Packages/SplitCore
@@ -27,13 +35,15 @@ targets:
       - package: SplitCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.tripsplit.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.maksalena.tripsplit.app
         PRODUCT_NAME: TripSplit
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: App/Info.plist
+        # The SwiftLint build phase reads every source file, which the script sandbox forbids.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
     info:
       path: App/Info.plist
       properties:

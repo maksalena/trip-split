@@ -8,3 +8,6 @@ build/
 TripSplit.xcodeproj/
 Packages/SplitCore/.swiftpm/
 *.xcresult
+
+# Personal signing settings (Team ID)
+Config/Local.xcconfig
