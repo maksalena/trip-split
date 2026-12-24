@@ -12,26 +12,30 @@ concurrency:
 jobs:
   core:
     name: SplitCore (swift test)
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26.0'
+          # macos-26 ships iOS 26.4 simulators (incl. iPhone 17 Pro) for this Xcode; the macos-15 image
+          # no longer has any iOS 26 simulator runtime, so tests there can't find a destination.
+          xcode-version: '26.4'
       - name: Test core package
         working-directory: Packages/SplitCore
         run: swift test
 
   app:
     name: App (lint, unit & UI tests)
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26.0'
+          # macos-26 ships iOS 26.4 simulators (incl. iPhone 17 Pro) for this Xcode; the macos-15 image
+          # no longer has any iOS 26 simulator runtime, so tests there can't find a destination.
+          xcode-version: '26.4'
       - name: Install tools
         run: brew install xcodegen swiftlint
       - name: Lint
@@ -42,7 +46,7 @@ jobs:
         run: |
           xcodebuild test \
             -project TripSplit.xcodeproj -scheme TripSplit \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.4' \
             -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO
       - name: Upload test results
