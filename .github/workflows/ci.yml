@@ -42,11 +42,18 @@ jobs:
         run: swiftlint --strict --config .swiftlint.yml
       - name: Generate project
         run: xcodegen generate
+      - name: Prepare simulator
+        # Hosted runners sometimes list no simulators right after switching Xcode, so finish Xcode's
+        # first-launch setup and pick (or create) an iPhone simulator explicitly instead of by name.
+        run: |
+          sudo xcodebuild -runFirstLaunch
+          UDID=$(scripts/ci_simulator.sh)
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
       - name: Build & test
         run: |
           xcodebuild test \
             -project TripSplit.xcodeproj -scheme TripSplit \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.4' \
+            -destination "id=$SIMULATOR_UDID" \
             -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO
       - name: Upload test results
